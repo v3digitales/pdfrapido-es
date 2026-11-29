@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firmar PDF — PDFRápido ES</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><a href="index.html" class="brand">📄 PDFRápido ES</a><nav class="topbar-nav"><a href="index.html">Inicio</a><a href="unir-pdf.html">Unir PDF</a><a href="dividir-pdf.html">Dividir PDF</a><a href="comprimir-pdf.html">Comprimir PDF</a><a href="imagen-a-pdf.html">Imagen a PDF</a><a href="firmar-pdf.html" class="active">Firmar PDF</a></nav></div></header>
+  <main class="container">
+    <div class="ad-slot">Espacio Publicitario (728x90)</div>
+    <div class="panel">
+      <h1>✍️ Añadir Firma de Texto a PDF</h1>
+      <input id="file" type="file" accept="application/pdf" style="margin-top:12px;" />
+      <input id="sig" type="text" placeholder="Tu nombre y apellidos" style="margin-top:10px; padding:9px; width:100%; max-width:300px; border:1px solid var(--border); border-radius:6px;" />
+      <br><button class="btn" type="button" onclick="signPdf()">Firmar y Descargar</button>
+    </div>
+  </main>
+  <footer class="site-footer">© 2026 PDFRápido ES · Código PRO: <strong>PDF2026</strong></footer>
+  <script>
+    window.signPdf = async function() {
+      const f = document.getElementById("file").files[0];
+      const sig = document.getElementById("sig").value.trim() || "Firmado digitalmente";
+      if (!f) return alert("Selecciona un PDF.");
+      const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      const page = doc.getPages()[0];
+      page.drawText("Firmado: " + sig, { x: 40, y: 40, size: 12 });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([await doc.save()], { type: "application/pdf" }));
+      a.download = "firmado-pdfrapido.pdf";
+      a.click();
+    };
+  </script>
+</body>
+</html>

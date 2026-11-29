@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dividir PDF — PDFRápido ES</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><a href="index.html" class="brand">📄 PDFRápido ES</a><nav class="topbar-nav"><a href="index.html">Inicio</a><a href="unir-pdf.html">Unir PDF</a><a href="dividir-pdf.html" class="active">Dividir PDF</a><a href="comprimir-pdf.html">Comprimir PDF</a><a href="imagen-a-pdf.html">Imagen a PDF</a><a href="firmar-pdf.html">Firmar PDF</a></nav></div></header>
+  <main class="container">
+    <div class="ad-slot">Espacio Publicitario (728x90)</div>
+    <div class="panel">
+      <h1>✂️ Extraer primera página de un PDF</h1>
+      <input id="file" type="file" accept="application/pdf" style="margin-top:12px;" />
+      <br><button class="btn" type="button" onclick="splitPdf()">Extraer Página 1</button>
+    </div>
+  </main>
+  <footer class="site-footer">© 2026 PDFRápido ES · Código PRO: <strong>PDF2026</strong></footer>
+  <script>
+    window.splitPdf = async function() {
+      const f = document.getElementById("file").files[0];
+      if (!f) return alert("Selecciona un PDF.");
+      const src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      const out = await PDFLib.PDFDocument.create();
+      const [p] = await out.copyPages(src, [0]);
+      out.addPage(p);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([await out.save()], { type: "application/pdf" }));
+      a.download = "pagina1-pdfrapido.pdf";
+      a.click();
+    };
+  </script>
+</body>
+</html>

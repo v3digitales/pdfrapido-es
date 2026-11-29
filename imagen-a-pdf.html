@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imagen a PDF — PDFRápido ES</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><a href="index.html" class="brand">📄 PDFRápido ES</a><nav class="topbar-nav"><a href="index.html">Inicio</a><a href="unir-pdf.html">Unir PDF</a><a href="dividir-pdf.html">Dividir PDF</a><a href="comprimir-pdf.html">Comprimir PDF</a><a href="imagen-a-pdf.html" class="active">Imagen a PDF</a><a href="firmar-pdf.html">Firmar PDF</a></nav></div></header>
+  <main class="container">
+    <div class="ad-slot">Espacio Publicitario (728x90)</div>
+    <div class="panel">
+      <h1>🖼️ Convertir Imagen (JPG/PNG) a PDF</h1>
+      <input id="img" type="file" accept="image/png,image/jpeg" style="margin-top:12px;" />
+      <br><button class="btn" type="button" onclick="imgToPdf()">Convertir a PDF</button>
+    </div>
+  </main>
+  <footer class="site-footer">© 2026 PDFRápido ES · Código PRO: <strong>PDF2026</strong></footer>
+  <script>
+    window.imgToPdf = async function() {
+      const f = document.getElementById("img").files[0];
+      if (!f) return alert("Selecciona una imagen.");
+      const doc = await PDFLib.PDFDocument.create();
+      const buf = await f.arrayBuffer();
+      const emb = f.type === "image/png" ? await doc.embedPng(buf) : await doc.embedJpg(buf);
+      const page = doc.addPage([emb.width, emb.height]);
+      page.drawImage(emb, { x: 0, y: 0, width: emb.width, height: emb.height });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([await doc.save()], { type: "application/pdf" }));
+      a.download = "imagen-pdfrapido.pdf";
+      a.click();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convertir PDF a Word, Word a PDF y Unir PDF Gratis y Privado sin subir archivos | PDFRápido ES</title>
+  <meta name="description" content="Convierte PDF a Word, Word a PDF, une PDFs y pasa imágenes a PDF gratis y 100% privado en tu navegador sin subir archivos a servidores." />
+  <meta name="robots" content="index, follow" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PDFRápido ES",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-ES",
+        "description": "Convierte PDF a Word, Word a PDF, une PDFs y pasa imágenes a PDF gratis y 100% privado en tu navegador sin subir archivos.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Es seguro convertir PDF a Word o unir PDFs en PDFRápido ES?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, es 100% privado. Todos los archivos se procesan localmente en tu navegador mediante WebAssembly y JavaScript, sin subirse a ningún servidor externo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo usar PDFRápido ES gratis y sin registro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, puedes convertir PDF a Word, Word a PDF, unir PDFs e imágenes a PDF gratis y sin crear cuenta, con hasta 3 archivos por operación y 10 páginas por archivo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Funciona en móvil y ordenador?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, funciona directamente desde cualquier navegador moderno en Windows, Mac, Linux, Android o iOS."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- CDNs de procesamiento 100% en navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style id="imperio-nav-polish">
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { padding-bottom: 80px !important; }
+  header, .header, nav.top-nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); }
+  button, .btn, a.btn, input, select { min-height: 44px; }
+  .imperio-mobile-bar {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+    background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.1); padding: 6px 8px; justify-content: space-around;
+  }
+  .imperio-mobile-bar button {
+    background: none; border: none; color: #94a3b8; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; font-size: 0.72rem; font-weight: 600; cursor: pointer; min-height: 44px;
+  }
+  .imperio-mobile-bar button.active { color: #f97316; }
+  .imperio-legal-footer { text-align: center; padding: 18px; font-size: 0.82rem; color: #94a3b8; }
+  .imperio-legal-footer a { color: #38bdf8; cursor: pointer; margin: 0 8px; text-decoration: underline; }
+  .imperio-modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 120; align-items: center; justify-content: center; padding: 16px; }
+  .imperio-modal-bg.open { display: flex; }
+  .imperio-modal { background: #111827; color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; }
+  @media (max-width: 720px) { .imperio-mobile-bar { display: flex; } }
+</style>
+
+  <link rel="canonical" href="https://pdfrapido-es.pages.dev/" />
+  <meta property="og:title" content="Convertir PDF a Word, Word a PDF y Unir PDF Gratis y Privado sin subir archivos | PDFRápido ES" />
+  <meta property="og:description" content="Convierte PDF a Word, Word a PDF, une PDFs y pasa imágenes a PDF gratis y 100% privado en tu navegador sin subir archivos a servidores." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Convertir PDF a Word, Word a PDF y Unir PDF Gratis y Privado sin subir archivos | PDFRápido ES" />
+  <meta name="twitter:description" content="Convierte PDF a Word, Word a PDF, une PDFs y pasa imágenes a PDF gratis y 100% privado en tu navegador sin subir archivos a servidores." />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">PDF</span>
+        <span class="brand-name">PDFRápido <span class="brand-es">ES</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="privacy-pill" title="Procesamiento local en tu dispositivo">
+          <span class="dot-live"></span> 100% Local · Sin Servidores
+        </span>
+        <button id="btnOpenProTop" class="btn btn-pro-sm" type="button">
+          ⚡ Desbloquear PRO · 1,99 €
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">Privacidad absoluta · Procesamiento en tu navegador</div>
+      <h1>Convierte y edita tus PDFs<br /><span class="gradient-text">al instante y sin subir nada</span></h1>
+      <p class="hero-sub">
+        Tus documentos confidenciales nunca salen de tu ordenador o móvil.
+        Todo ocurre en memoria local con tecnología WebAssembly y JavaScript puro.
+      </p>
+    </section>
+
+    <!-- Banner discreto Free vs PRO -->
+    <section id="proBanner" class="pro-banner">
+      <div class="pro-banner-text">
+        <strong id="planStatusBadge" class="plan-badge">Plan Gratuito</strong>
+        <span id="planStatusDesc">Hasta 3 archivos por operación y máx. 10 páginas por archivo.</span>
+      </div>
+      <button id="btnOpenProBanner" class="btn btn-ghost-pro" type="button">
+        Desbloquear PRO por 1,99 € (pago único) →
+      </button>
+    </section>
+
+    <!-- Selector de herramientas -->
+    <section class="tools-grid" aria-label="Herramientas PDF">
+      <button class="tool-card active" data-tool="pdf-to-word" type="button">
+        <div class="tool-icon icon-blue">W</div>
+        <div class="tool-meta">
+          <h2>PDF a Word (.docx)</h2>
+          <p>Extrae el texto por páginas y descarga un .docx editable.</p>
+        </div>
+      </button>
+
+      <button class="tool-card" data-tool="word-to-pdf" type="button">
+        <div class="tool-icon icon-indigo">P</div>
+        <div class="tool-meta">
+          <h2>Word (.docx) a PDF</h2>
+          <p>Convierte documentos .docx en un PDF limpio al instante.</p>
+        </div>
+      </button>
+
+      <button class="tool-card" data-tool="merge-pdf" type="button">
+        <div class="tool-icon icon-violet">⊕</div>
+        <div class="tool-meta">
+          <h2>Unir PDFs</h2>
+          <p>Arrastra varios PDFs, reordénalos y fusiónalos en uno.</p>
+        </div>
+      </button>
+
+      <button class="tool-card" data-tool="img-to-pdf" type="button">
+        <div class="tool-icon icon-emerald">▣</div>
+        <div class="tool-meta">
+          <h2>Imágenes a PDF</h2>
+          <p>Convierte fotos JPG o PNG en un único PDF tamaño A4.</p>
+        </div>
+      </button>
+    </section>
+
+    <!-- Área de trabajo -->
+    <section class="workspace-card">
+      <div class="workspace-header">
+        <div>
+          <h3 id="activeToolTitle">PDF a Word (.docx)</h3>
+          <p id="activeToolHint">Sube hasta 3 archivos PDF (máx. 10 páginas cada uno en plan gratuito).</p>
+        </div>
+        <button id="btnClearFiles" class="btn btn-subtle hidden" type="button">Limpiar lista</button>
+      </div>
+
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Seleccionar o arrastrar archivos">
+        <input id="fileInput" type="file" hidden />
+        <div class="drop-icon">↑</div>
+        <p class="drop-title">Arrastra tus archivos aquí o <span class="link-accent">haz clic para elegir</span></p>
+        <p id="dropFormats" class="drop-formats">Formatos aceptados: .pdf</p>
+      </div>
+
+      <ul id="fileList" class="file-list"></ul>
+
+      <div id="statusBox" class="status-box hidden" role="status"></div>
+
+      <div class="workspace-footer">
+        <div class="local-note">🔒 Tus archivos no se suben a ningún servidor.</div>
+        <button id="btnProcess" class="btn btn-primary" type="button" disabled>
+          Procesar y descargar
+        </button>
+      </div>
+    </section>
+
+    <!-- Bloque discreto Kit de Oficina & Estudio -->
+    <section class="kit-section" aria-label="Kit de Oficina y Estudio">
+      <div class="kit-header">
+        <h3>Kit de Oficina &amp; Estudio</h3>
+        <span>Equipamiento recomendado para digitalizar y trabajar sin papel</span>
+      </div>
+      <div class="kit-grid">
+        <a class="kit-item" href="#" onclick="return false;"  rel="noopener noreferrer nofollow">
+          <span class="kit-tag">Impresión</span>
+          <strong>Impresora Láser WiFi Monocromo</strong>
+          <span class="kit-cta">Ver en Amazon ES →</span>
+        </a>
+        <a class="kit-item" href="#" onclick="return false;"  rel="noopener noreferrer nofollow">
+          <span class="kit-tag">Digitalización</span>
+          <strong>Escáner Portátil de Documentos</strong>
+          <span class="kit-cta">Ver en Amazon ES →</span>
+        </a>
+        <a class="kit-item" href="#" onclick="return false;"  rel="noopener noreferrer nofollow">
+          <span class="kit-tag">Productividad</span>
+          <strong>Tablet con Lápiz Óptico para Estudiar</strong>
+          <span class="kit-cta">Ver en Amazon ES →</span>
+        </a>
+      </div>
+    </section>
+    <!-- Sección SEO: Preguntas Frecuentes -->
+    <section class="seo-faq" aria-label="Preguntas Frecuentes" style="margin: 3rem 0 2rem; padding-top: 2rem; border-top: 1px solid rgba(148,163,184,0.2);">
+      <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">Preguntas Frecuentes (FAQ) sobre PDFRápido ES</h2>
+      <div style="display: grid; gap: 0.9rem;">
+        <details open>
+          <summary style="font-weight: 600; cursor: pointer;">¿Es seguro convertir PDF a Word o unir PDFs en PDFRápido ES?</summary>
+          <p style="margin-top: 0.4rem; opacity: 0.85;">Sí, es 100% privado. Todos los archivos se procesan localmente en tu navegador mediante WebAssembly y JavaScript, sin subirse a ningún servidor externo.</p>
+        </details>
+        <details>
+          <summary style="font-weight: 600; cursor: pointer;">¿Puedo usar PDFRápido ES gratis y sin registro?</summary>
+          <p style="margin-top: 0.4rem; opacity: 0.85;">Sí, puedes convertir PDF a Word, Word a PDF, unir PDFs e imágenes a PDF gratis y sin crear cuenta, con hasta 3 archivos por operación y 10 páginas por archivo.</p>
+        </details>
+        <details>
+          <summary style="font-weight: 600; cursor: pointer;">¿Funciona en móvil y ordenador?</summary>
+          <p style="margin-top: 0.4rem; opacity: 0.85;">Sí, funciona directamente desde cualquier navegador moderno en Windows, Mac, Linux, Android o iOS.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 PDFRápido ES · Procesamiento 100% en tu navegador</span>
+      <button id="btnOpenProFooter" class="footer-link" type="button">Activar licencia PRO</button>
+    </div>
+  </footer>
+
+  <!-- Modal PRO -->
+  <div id="proModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal-card">
+      <button id="btnCloseModal" class="modal-close" type="button" aria-label="Cerrar modal">✕</button>
+      <div class="modal-badge">PDFRápido ES PRO</div>
+      <h2 id="proModalTitle">Desbloquear PRO por 1,99 € <span class="modal-once">(pago único)</span></h2>
+      <p class="modal-desc">
+        Elimina todos los límites para siempre en este navegador. Procesamiento por lotes ilimitado y sin límite de páginas.
+      </p>
+      <ul class="modal-features">
+        <li>✓ Archivos ilimitados por operación</li>
+        <li>✓ Sin límite de páginas por documento</li>
+        <li>✓ 100% privado en tu navegador, para siempre</li>
+      </ul>
+
+      <a id="proCheckoutLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+        Ir al pago seguro — 1,99 €
+      </a>
+
+      <div class="modal-divider"><span>¿Ya tienes tu código?</span></div>
+
+      <form id="proCodeForm" class="code-form">
+        <input id="proCodeInput" type="text" placeholder="Introduce tu código (ej. PDF2026)" autocomplete="off" required />
+        <button class="btn btn-secondary" type="submit">Activar</button>
+      </form>
+      <p id="proCodeMsg" class="code-msg"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+<nav class="imperio-mobile-bar" aria-label="Navegación móvil">
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Inicio</button>
+  <button onclick="document.querySelector('main,section,.container,.card')?.scrollIntoView({behavior:'smooth'})"><span>🛠️</span>Herramienta</button>
+  <button onclick="document.querySelector('footer,.imperio-legal-footer')?.scrollIntoView({behavior:'smooth'})"><span>📄</span>Legal</button>
+  <button onclick="window.open('https://buymeacoffee.com/jarvislab','_blank')"><span>👑</span>PRO</button>
+</nav>
+<div class="imperio-legal-footer">
+  <a onclick="imperioLegal('Aviso Legal')">Aviso Legal</a>
+  <a onclick="imperioLegal('Privacidad')">Privacidad</a>
+  <a onclick="imperioLegal('Cookies')">Cookies</a>
+</div>
+<div class="imperio-modal-bg" id="imperioLegalModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="imperio-modal">
+    <h3 id="imperioLegalTitle" style="margin-bottom:8px;"></h3>
+    <p id="imperioLegalBody" style="color:#94a3b8;font-size:0.9rem;line-height:1.5;"></p>
+    <button onclick="document.getElementById('imperioLegalModal').classList.remove('open')" style="margin-top:14px;padding:10px 18px;border-radius:10px;border:none;background:#f97316;color:#fff;font-weight:700;cursor:pointer;">Cerrar</button>
+  </div>
+</div>
+<script>
+function imperioLegal(t){
+  document.getElementById('imperioLegalTitle').textContent=t;
+  document.getElementById('imperioLegalBody').textContent=t+': Servicio web operado en local/producción sin recopilación de datos personales ni cookies publicitarias.';
+  document.getElementById('imperioLegalModal').classList.add('open');
+}
+</script>
+
+</body>
+</html>

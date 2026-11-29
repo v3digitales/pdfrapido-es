@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unir PDF — PDFRápido ES</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><a href="index.html" class="brand">📄 PDFRápido ES</a><nav class="topbar-nav"><a href="index.html">Inicio</a><a href="unir-pdf.html" class="active">Unir PDF</a><a href="dividir-pdf.html">Dividir PDF</a><a href="comprimir-pdf.html">Comprimir PDF</a><a href="imagen-a-pdf.html">Imagen a PDF</a><a href="firmar-pdf.html">Firmar PDF</a></nav></div></header>
+  <main class="container">
+    <div class="ad-slot">Espacio Publicitario (728x90)</div>
+    <div class="panel">
+      <h1>🔗 Unir PDFs 100% en tu navegador</h1>
+      <p style="color:var(--muted);">Tus archivos nunca salen de tu dispositivo.</p>
+      <input id="files" type="file" accept="application/pdf" multiple style="margin-top:12px;" />
+      <br><button class="btn" type="button" onclick="mergePdfs()">Unir y Descargar</button>
+    </div>
+  </main>
+  <footer class="site-footer">© 2026 PDFRápido ES · Código PRO: <strong>PDF2026</strong> (1,99 € en Ko-fi)</footer>
+  <script>
+    window.mergePdfs = async function() {
+      const files = document.getElementById("files").files;
+      if (files.length < 2) return alert("Selecciona al menos 2 PDFs.");
+      const merged = await PDFLib.PDFDocument.create();
+      for (const f of files) {
+        const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+        const pages = await merged.copyPages(doc, doc.getPageIndices());
+        pages.forEach(p => merged.addPage(p));
+      }
+      const bytes = await merged.save();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      a.download = "unido-pdfrapido.pdf";
+      a.click();
+    };
+  </script>
+</body>
+</html>

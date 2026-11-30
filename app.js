@@ -1,5 +1,5 @@
-﻿// Constante editable para el enlace de pago PRO (Stripe Payment Link, Gumroad, LemonSqueezy, etc.)
-const PRO_CHECKOUT_URL = "#proximamente";
+﻿// Enlace oficial de pago y apoyo PRO en Ko-fi (v3digitales)
+const PRO_CHECKOUT_URL = "https://ko-fi.com/v3digitales";
 const PRO_ACTIVATION_CODE = "PDF2026";
 const FREE_MAX_FILES = 3;
 const FREE_MAX_PAGES = 10;

@@ -3,3 +3,19 @@ wrangler.toml
 _headers
 .DS_Store
 Thumbs.db
+
+# Blindaje Seguridad V3
+.env
+.env.*
+!.env.example
+.dev/
+*.dev
+*.pem
+*.key
+*.log
+.chrome_session*
+secrets.*
+credentials.*
+__pycache__/
+.vscode/
+.idea/

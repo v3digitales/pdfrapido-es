@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pdfrapido-es.workers.dev/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://v3digitales.github.io/pdfrapido-es/comprimir-pdf.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://v3digitales.github.io/pdfrapido-es/dividir-pdf.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://v3digitales.github.io/pdfrapido-es/firmar-pdf.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://v3digitales.github.io/pdfrapido-es/imagen-a-pdf.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://v3digitales.github.io/pdfrapido-es/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://v3digitales.github.io/pdfrapido-es/unir-pdf.html</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

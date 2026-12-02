@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
-Disallow: /.env
-Disallow: /.git/
-Disallow: /.dev/
+Sitemap: https://v3digitales.github.io/pdfrapido-es/sitemap.xml
